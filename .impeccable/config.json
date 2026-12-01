@@ -1,0 +1,116 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "css/style.css"
+        ],
+        "createdAt": "2026-12-01T06:42:21.129Z",
+        "reason": "Single top-edge accent border (border-top only, not all sides) on hover for .card, 3px, pre-existing pattern since before this session; doesn't visually clash with the 14px radius in practice (verified in screenshots)."
+      },
+      {
+        "rule": "icon-tile-stack",
+        "value": "*",
+        "files": [
+          "tarifs.html"
+        ],
+        "createdAt": "2026-12-01T06:42:28.768Z",
+        "reason": "Site-wide icon-above-heading card (.card-icon/.price-icon/.chip-icon) is the project's one established component, reused consistently since before this session (original site build); not an isolated AI-generated card, it's the whole site's card language."
+      },
+      {
+        "rule": "icon-tile-stack",
+        "value": "*",
+        "files": [
+          "services.html"
+        ],
+        "createdAt": "2026-12-01T06:42:28.897Z",
+        "reason": "Site-wide icon-above-heading card (.card-icon/.price-icon/.chip-icon) is the project's one established component, reused consistently since before this session (original site build); not an isolated AI-generated card, it's the whole site's card language."
+      },
+      {
+        "rule": "icon-tile-stack",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-01T06:42:29.062Z",
+        "reason": "Site-wide icon-above-heading card (.card-icon/.price-icon/.chip-icon) is the project's one established component, reused consistently since before this session (original site build); not an isolated AI-generated card, it's the whole site's card language."
+      },
+      {
+        "rule": "icon-tile-stack",
+        "value": "*",
+        "files": [
+          "destinations.html"
+        ],
+        "createdAt": "2026-12-01T06:42:29.178Z",
+        "reason": "Site-wide icon-above-heading card (.card-icon/.price-icon/.chip-icon) is the project's one established component, reused consistently since before this session (original site build); not an isolated AI-generated card, it's the whole site's card language."
+      },
+      {
+        "rule": "icon-tile-stack",
+        "value": "*",
+        "files": [
+          "404.html"
+        ],
+        "createdAt": "2026-12-01T06:42:29.295Z",
+        "reason": "Site-wide icon-above-heading card (.card-icon/.price-icon/.chip-icon) is the project's one established component, reused consistently since before this session (original site build); not an isolated AI-generated card, it's the whole site's card language."
+      },
+      {
+        "rule": "icon-tile-stack",
+        "value": "*",
+        "files": [
+          "a-propos.html"
+        ],
+        "createdAt": "2026-12-01T06:42:29.415Z",
+        "reason": "Site-wide icon-above-heading card (.card-icon/.price-icon/.chip-icon) is the project's one established component, reused consistently since before this session (original site build); not an isolated AI-generated card, it's the whole site's card language."
+      },
+      {
+        "rule": "icon-tile-stack",
+        "value": "*",
+        "files": [
+          "confidentialite.html"
+        ],
+        "createdAt": "2026-12-01T06:42:29.540Z",
+        "reason": "Site-wide icon-above-heading card (.card-icon/.price-icon/.chip-icon) is the project's one established component, reused consistently since before this session (original site build); not an isolated AI-generated card, it's the whole site's card language."
+      },
+      {
+        "rule": "icon-tile-stack",
+        "value": "*",
+        "files": [
+          "cgv.html"
+        ],
+        "createdAt": "2026-12-01T06:42:29.759Z",
+        "reason": "Site-wide icon-above-heading card (.card-icon/.price-icon/.chip-icon) is the project's one established component, reused consistently since before this session (original site build); not an isolated AI-generated card, it's the whole site's card language."
+      },
+      {
+        "rule": "icon-tile-stack",
+        "value": "*",
+        "files": [
+          "faq.html"
+        ],
+        "createdAt": "2026-12-01T06:42:29.886Z",
+        "reason": "Site-wide icon-above-heading card (.card-icon/.price-icon/.chip-icon) is the project's one established component, reused consistently since before this session (original site build); not an isolated AI-generated card, it's the whole site's card language."
+      },
+      {
+        "rule": "icon-tile-stack",
+        "value": "*",
+        "files": [
+          "mentions-legales.html"
+        ],
+        "createdAt": "2026-12-01T06:42:30.008Z",
+        "reason": "Site-wide icon-above-heading card (.card-icon/.price-icon/.chip-icon) is the project's one established component, reused consistently since before this session (original site build); not an isolated AI-generated card, it's the whole site's card language."
+      },
+      {
+        "rule": "icon-tile-stack",
+        "value": "*",
+        "files": [
+          "contact.html"
+        ],
+        "createdAt": "2026-12-01T06:42:30.127Z",
+        "reason": "Site-wide icon-above-heading card (.card-icon/.price-icon/.chip-icon) is the project's one established component, reused consistently since before this session (original site build); not an isolated AI-generated card, it's the whole site's card language."
+      }
+    ]
+  }
+}

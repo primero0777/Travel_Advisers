@@ -98,18 +98,16 @@ button{ font-family: inherit; }
   border-bottom: 1px solid rgba(255,255,255,.35);
   transition: border-color .3s ease, box-shadow .3s ease;
 }
-/* Pas de flou : juste un fond bleu uni, semi-transparent. Transparent par
-   défaut (le header flotte directement sur le fond déjà bleu/sombre du hero
-   ou d'une section sombre) ; la classe .on-light (posée en JS selon ce qui
-   se trouve sous le header au scroll) l'active uniquement par-dessus une
-   section claire, pour garder le logo et le texte blancs lisibles. */
+/* Toujours transparent, pas de panneau de fond qui s'allume/s'éteint selon
+   le contenu derrière : juste une légère touche de verre en permanence
+   (flou discret + un soupçon de bleu), pour une séparation douce avec le
+   contenu qui défile sans jamais devenir une barre pleine. */
 .site-header::before{
   content: ""; position: absolute; inset: 0; z-index: -1;
-  background: rgba(0,34,210,.85);
-  opacity: 0;
-  transition: opacity .3s ease;
+  background: rgba(0,34,210,.12);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
-.site-header.on-light::before{ opacity: 1; }
 .site-header.scrolled{ box-shadow: 0 8px 24px -18px rgba(0,14,88,.4); }
 .header-inner{
   display: flex; align-items: center; justify-content: space-between; gap: 20px;
@@ -117,8 +115,6 @@ button{ font-family: inherit; }
 }
 .brand{ display: flex; align-items: center; gap: 10px; }
 .brand-mark{ flex-shrink: 0; }
-
-.site-header:not(.on-light){ border-bottom-color: transparent; }
 
 .main-nav ul{ display: flex; gap: 22px; flex-wrap: nowrap; }
 .main-nav ul a{
