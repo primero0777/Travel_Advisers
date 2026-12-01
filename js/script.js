@@ -328,21 +328,23 @@
     });
   });
 
-  /* ---------- Header : transparent en haut, plein au scroll ----------
-     Le logo blanc est une vraie image (assets/logo-white.png), pas un
-     filtre CSS : certains navigateurs mobiles peinent à repeindre un
-     <img> filtré au premier chargement, ce qui le rendait invisible. */
+  /* ---------- Header : transparent sur fond déjà sombre, bleu uni sur fond clair ----------
+     Le logo et le texte du header restent toujours blancs/or (toujours
+     assets/logo-white.png). Le fond bleu uni (.on-light, pas de flou) ne
+     s'active que lorsque la section actuellement sous le header est claire
+     (.section, .section-alt) : sur le hero, une .section-dark ou le footer,
+     le header reste transparent puisque le fond y est déjà de la même
+     famille de bleu. */
   const header = document.getElementById("siteHeader");
-  const headerLogo = header ? header.querySelector(".brand-mark") : null;
+  const DARK_BG_SELECTOR = ".hero, .page-header, .section-dark, .site-footer";
 
   if (header) {
     const onScroll = () => {
-      const scrolled = window.scrollY > 24;
-      header.classList.toggle("scrolled", scrolled);
-      if (headerLogo) {
-        const wantSrc = scrolled ? "assets/logo.png" : "assets/logo-white.png";
-        if (!headerLogo.src.endsWith(wantSrc)) headerLogo.src = wantSrc;
-      }
+      header.classList.toggle("scrolled", window.scrollY > 24);
+      const probeY = header.offsetHeight + 2;
+      const el = document.elementFromPoint(window.innerWidth / 2, probeY);
+      const onDarkBg = el ? el.closest(DARK_BG_SELECTOR) : null;
+      header.classList.toggle("on-light", !onDarkBg);
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll, { passive: true });

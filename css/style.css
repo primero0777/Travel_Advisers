@@ -6,9 +6,9 @@
    ========================================================================== */
 
 :root{
-  --navy:        #132D96;
-  --navy-deep:   #0A1957;
-  --navy-soft:   #223FB4;
+  --navy:        #0022D2; /* bleu exact de la marque */
+  --navy-deep:   #000E58; /* même teinte, assombrie pour les grandes surfaces (header, footer, hero) */
+  --navy-soft:   #0029FB; /* même teinte, éclaircie pour les dégradés */
   --gold:            #996E00; /* accent lisible en texte/icône sur fond clair (contraste AA) */
   --gold-deep:       #705000; /* survol des liens en --gold */
   --gold-bright:     #FFB800; /* or vif du logo : fonds de boutons/badges, texte/icônes sur fond navy */
@@ -98,18 +98,19 @@ button{ font-family: inherit; }
   border-bottom: 1px solid rgba(255,255,255,.35);
   transition: border-color .3s ease, box-shadow .3s ease;
 }
-/* Blur lives on a pseudo-element rather than the header itself: backdrop-filter
-   on the header would create a new containing block and break the fixed-position
-   mobile nav panel (it's a descendant of the header). */
+/* Pas de flou : juste un fond bleu uni, semi-transparent. Transparent par
+   défaut (le header flotte directement sur le fond déjà bleu/sombre du hero
+   ou d'une section sombre) ; la classe .on-light (posée en JS selon ce qui
+   se trouve sous le header au scroll) l'active uniquement par-dessus une
+   section claire, pour garder le logo et le texte blancs lisibles. */
 .site-header::before{
   content: ""; position: absolute; inset: 0; z-index: -1;
-  background: rgba(255,255,255,.55);
-  backdrop-filter: blur(18px) saturate(180%);
-  -webkit-backdrop-filter: blur(18px) saturate(180%);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.5);
+  background: rgba(0,34,210,.85);
+  opacity: 0;
   transition: opacity .3s ease;
 }
-.site-header.scrolled{ box-shadow: 0 8px 24px -18px rgba(14,32,84,.4); }
+.site-header.on-light::before{ opacity: 1; }
+.site-header.scrolled{ box-shadow: 0 8px 24px -18px rgba(0,14,88,.4); }
 .header-inner{
   display: flex; align-items: center; justify-content: space-between; gap: 20px;
   min-height: 76px; flex-wrap: nowrap;
@@ -117,13 +118,7 @@ button{ font-family: inherit; }
 .brand{ display: flex; align-items: center; gap: 10px; }
 .brand-mark{ flex-shrink: 0; }
 
-/* The header floats transparently over the hero/page-header (no white bar,
-   fixed instead of sticky so the navy gradient runs all the way to the top
-   edge underneath it) and only becomes a frosted glass bar once scrolled, so
-   text stays legible once lighter sections pass underneath it. The white
-   logo swap itself is handled in JS (a real image, not a CSS filter). */
-.site-header:not(.scrolled){ border-bottom-color: transparent; }
-.site-header:not(.scrolled)::before{ opacity: 0; }
+.site-header:not(.on-light){ border-bottom-color: transparent; }
 
 .main-nav ul{ display: flex; gap: 22px; flex-wrap: nowrap; }
 .main-nav ul a{
@@ -136,8 +131,9 @@ button{ font-family: inherit; }
   transition: width .25s ease;
 }
 @media (min-width: 1025px){
-  .site-header:not(.scrolled) .main-nav ul a{ color: var(--white); }
-  .site-header:not(.scrolled) .main-nav ul a[aria-current="page"]{ color: var(--gold-pale); }
+  .main-nav ul a{ color: var(--white); }
+  .main-nav ul a[aria-current="page"]{ color: var(--gold-pale); }
+  .main-nav ul a::after{ background: var(--gold-pale); }
 }
 .main-nav ul a:hover::after{ width: 100%; }
 .main-nav ul a[aria-current="page"]{ color: var(--gold); }
@@ -154,39 +150,28 @@ button{ font-family: inherit; }
   background: rgba(255,255,255,.16);
   -webkit-backdrop-filter: blur(12px) saturate(160%);
   backdrop-filter: blur(12px) saturate(160%);
-  box-shadow: 0 8px 24px -12px rgba(14,32,84,.35);
+  box-shadow: 0 8px 24px -12px rgba(0,14,88,.35);
   transition: transform .18s ease, box-shadow .25s ease, background .3s ease, border-color .3s ease;
 }
 .nav-toggle:active{ transform: scale(.92); }
 .nav-toggle span{
-  width: 20px; height: 2px; background: var(--navy-deep); border-radius: 2px;
+  width: 20px; height: 2px; background: var(--white); border-radius: 2px;
   transition: transform .25s ease, opacity .25s ease, background .25s ease;
 }
 .nav-toggle[aria-expanded="true"]{
-  background: rgba(14,32,84,.35);
+  background: rgba(0,14,88,.6);
   border-color: rgba(255,255,255,.3);
-  box-shadow: 0 8px 24px -10px rgba(14,32,84,.5);
+  box-shadow: 0 8px 24px -10px rgba(0,14,88,.5);
 }
-.nav-toggle[aria-expanded="true"] span{ background: var(--white); }
 .nav-toggle[aria-expanded="true"] span:nth-child(1){ transform: translateY(7px) rotate(45deg); }
 .nav-toggle[aria-expanded="true"] span:nth-child(2){ opacity: 0; }
 .nav-toggle[aria-expanded="true"] span:nth-child(3){ transform: translateY(-7px) rotate(-45deg); }
-
-/* A white-tinted glass panel disappears once the header turns solid white on
-   scroll, so give it a navy-tinted glass instead for that state. */
-.site-header.scrolled .nav-toggle{
-  background: rgba(27,61,143,.09); border-color: rgba(14,32,84,.16);
-  box-shadow: 0 6px 16px -10px rgba(14,32,84,.25);
-}
-.site-header.scrolled .nav-toggle[aria-expanded="true"]{
-  background: rgba(14,32,84,.9); border-color: rgba(14,32,84,.9);
-}
 
 /* ---------- Hero ---------- */
 .hero{
   position: relative;
   background:
-    radial-gradient(120% 140% at 15% 0%, rgba(44,79,168,.94) 0%, rgba(27,61,143,.96) 45%, rgba(14,32,84,.98) 100%),
+    radial-gradient(120% 140% at 15% 0%, rgba(0,41,251,.94) 0%, rgba(0,34,210,.96) 45%, rgba(0,14,88,.98) 100%),
     url("../assets/photos/hero-travel.jpg") center 30%/cover no-repeat;
   color: var(--white);
   overflow: hidden;
@@ -293,7 +278,7 @@ button{ font-family: inherit; }
 /* ---------- Page header (bannière compacte des pages internes) ---------- */
 .page-header{
   position: relative; overflow: hidden; color: var(--white);
-  background: radial-gradient(120% 140% at 15% 0%, rgba(44,79,168,.94) 0%, rgba(27,61,143,.96) 45%, rgba(14,32,84,.98) 100%);
+  background: radial-gradient(120% 140% at 15% 0%, rgba(0,41,251,.94) 0%, rgba(0,34,210,.96) 45%, rgba(0,14,88,.98) 100%);
   padding: 150px 0 64px;
 }
 .page-header .wrap{ position: relative; z-index: 2; max-width: 760px; }
@@ -318,7 +303,7 @@ button{ font-family: inherit; }
 /* ---------- Sections ---------- */
 .section{
   padding: 80px 0;
-  background-image: radial-gradient(rgba(27,61,143,.05) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(0,34,210,.05) 1px, transparent 1px);
   background-size: 26px 26px;
 }
 .section-alt{ background-color: var(--mist); }
@@ -371,10 +356,10 @@ button{ font-family: inherit; }
   padding: 32px 28px; box-shadow: var(--shadow-card);
   transition: transform .3s ease, box-shadow .3s ease, border-top-color .3s ease;
 }
-.card:hover{ transform: translateY(-6px); box-shadow: 0 22px 45px -20px rgba(14,32,84,.32); border-top-color: var(--gold-bright); }
+.card:hover{ transform: translateY(-6px); box-shadow: 0 22px 45px -20px rgba(0,14,88,.32); border-top-color: var(--gold-bright); }
 .card-icon{
   font-size: 1.3rem; color: var(--navy); margin-bottom: 18px; width: 52px; height: 52px; border-radius: 12px;
-  background: rgba(27,61,143,.08); display: flex; align-items: center; justify-content: center;
+  background: rgba(0,34,210,.08); display: flex; align-items: center; justify-content: center;
 }
 .card h2{ font-size: 1.15rem; margin-bottom: .5em; }
 .card p{ color: var(--muted); font-size: .95rem; margin-bottom: 0; }
@@ -384,13 +369,13 @@ button{ font-family: inherit; }
   position: relative; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius);
   overflow: hidden; box-shadow: var(--shadow-card); transition: transform .3s ease, box-shadow .3s ease;
 }
-.dest-card:hover{ transform: translateY(-6px); box-shadow: 0 22px 45px -20px rgba(14,32,84,.32); }
+.dest-card:hover{ transform: translateY(-6px); box-shadow: 0 22px 45px -20px rgba(0,14,88,.32); }
 .dest-photo{ position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--mist); }
 .dest-photo img{ width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
 .dest-card:hover .dest-photo img{ transform: scale(1.07); }
 .dest-code{
   position: absolute; top: 12px; right: 12px; font-family: var(--font-mono); font-size: .7rem; letter-spacing: .08em;
-  color: var(--white); background: rgba(14,32,84,.62); backdrop-filter: blur(3px);
+  color: var(--white); background: rgba(0,14,88,.62); backdrop-filter: blur(3px);
   padding: 4px 10px; border-radius: 999px;
 }
 .dest-body{ padding: 22px 22px 26px; }
@@ -416,7 +401,7 @@ button{ font-family: inherit; }
 }
 .compare-table tbody th{ font-family: var(--font-display); font-weight: 600; color: var(--navy-deep); white-space: nowrap; }
 .compare-table tbody tr:last-child th, .compare-table tbody tr:last-child td{ border-bottom: none; }
-.compare-table tbody tr:hover{ background: rgba(27,61,143,.04); }
+.compare-table tbody tr:hover{ background: rgba(0,34,210,.04); }
 .compare-footnote{ margin-top: 14px; font-size: .8rem; color: var(--muted); }
 
 /* ---------- Mise en page texte + photo collante (réutilisé sur plusieurs sections) ---------- */
@@ -549,7 +534,7 @@ select{
   padding-right: 40px;
 }
 input:focus, select:focus, textarea:focus{
-  outline: none; border-color: var(--navy); box-shadow: 0 0 0 3px rgba(27,61,143,.15);
+  outline: none; border-color: var(--navy); box-shadow: 0 0 0 3px rgba(0,34,210,.15);
 }
 textarea{ resize: vertical; }
 .form-note{ font-size: .78rem; color: var(--muted); margin: 14px 0 0; }
@@ -595,7 +580,7 @@ textarea{ resize: vertical; }
   display: flex; align-items: center; gap: 12px; background: var(--white); border: 1px solid var(--line);
   border-radius: 12px; padding: 16px 16px; box-shadow: var(--shadow-card);
 }
-.service-chip .chip-icon{ font-size: 1.1rem; color: var(--gold); flex-shrink: 0; width: 22px; text-align: center; }
+.service-chip .chip-icon{ font-size: 1.4rem; color: var(--gold); flex-shrink: 0; width: 28px; text-align: center; }
 .service-chip .chip-label{ font-weight: 600; font-size: .88rem; color: var(--navy-deep); }
 
 .stat-solo{ max-width: 420px; margin: 36px auto 0; }
@@ -685,7 +670,7 @@ textarea{ resize: vertical; }
   background: var(--white); border: 1px solid var(--line); border-radius: var(--radius);
   padding: 34px 28px; box-shadow: var(--shadow-card); transition: transform .3s ease, box-shadow .3s ease;
 }
-.price-card:hover{ transform: translateY(-6px); box-shadow: 0 22px 45px -20px rgba(14,32,84,.32); }
+.price-card:hover{ transform: translateY(-6px); box-shadow: 0 22px 45px -20px rgba(0,14,88,.32); }
 .price-card-featured{ border-color: var(--gold-bright); border-width: 2px; }
 .price-badge{
   position: absolute; top: -14px; left: 28px; background: var(--gold-bright); color: var(--navy-deep);
@@ -694,7 +679,7 @@ textarea{ resize: vertical; }
 }
 .price-icon{
   font-size: 1.3rem; color: var(--navy); margin-bottom: 18px; width: 52px; height: 52px; border-radius: 12px;
-  background: rgba(27,61,143,.08); display: flex; align-items: center; justify-content: center;
+  background: rgba(0,34,210,.08); display: flex; align-items: center; justify-content: center;
 }
 .price-card h2{ font-size: 1.25rem; margin-bottom: .3em; }
 .price-tagline{ color: var(--muted); font-size: .9rem; margin-bottom: 20px; }
@@ -795,7 +780,7 @@ textarea{ resize: vertical; }
     -webkit-backdrop-filter: blur(22px) saturate(180%);
     backdrop-filter: blur(22px) saturate(180%);
     border: 1px solid rgba(255,255,255,.5);
-    box-shadow: 0 25px 60px -20px rgba(14,32,84,.45);
+    box-shadow: 0 25px 60px -20px rgba(0,14,88,.45);
     transform: scale(.92) translateY(-6px); transform-origin: top right;
     opacity: 0; pointer-events: none;
     transition: opacity .22s ease, transform .22s ease;
@@ -803,7 +788,7 @@ textarea{ resize: vertical; }
   .main-nav.open{ transform: scale(1) translateY(0); opacity: 1; pointer-events: auto; }
   .main-nav ul{ flex-direction: column; gap: 2px; }
   .main-nav ul a{ font-size: 1rem; white-space: normal; display: block; padding: 11px 8px; border-radius: 10px; }
-  .main-nav ul a:hover{ background: rgba(27,61,143,.08); }
+  .main-nav ul a:hover{ background: rgba(0,34,210,.08); }
   .main-nav ul a::after{ display: none; }
   .nav-cta-mobile{ display: inline-flex; margin: 14px 8px 4px; }
   .nav-toggle{ display: flex; }
