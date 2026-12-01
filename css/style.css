@@ -247,7 +247,7 @@ button{ font-family: inherit; }
 }
 .eyebrow-light{ color: rgba(255,255,255,.75); }
 .hero h1{
-  color: var(--white); font-size: clamp(2.4rem, 5.4vw, 4rem); margin-bottom: .4em; letter-spacing: -.01em;
+  font-family: var(--font-body); color: var(--white); font-size: clamp(2.4rem, 5.4vw, 4rem); margin-bottom: .4em; letter-spacing: -.01em;
 }
 .script-accent{ font-family: inherit; font-style: normal; color: inherit; font-weight: inherit; }
 .hero-sub{ font-size: clamp(1.02rem, 1.4vw, 1.18rem); color: rgba(255,255,255,.85); max-width: 560px; margin-bottom: 1.8em; }
