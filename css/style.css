@@ -95,8 +95,7 @@ button{ font-family: inherit; }
 /* ---------- Header ---------- */
 .site-header{
   position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-  border-bottom: 1px solid rgba(255,255,255,.35);
-  transition: border-color .3s ease, box-shadow .3s ease;
+  transition: box-shadow .3s ease;
 }
 /* Toujours transparent, pas de panneau de fond qui s'allume/s'éteint selon
    le contenu derrière : juste une légère touche de verre en permanence
